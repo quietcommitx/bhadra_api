@@ -1,0 +1,45 @@
+# Restaurant Management System
+
+User
+   name        Char
+   address     Char
+   contact     Char
+   email       email
+   role(staff/customer)    Char
+   password
+
+Category
+   name     Char
+
+Menu
+   name           Char
+   description    Char
+   price          Int/Float
+   category_id    Foreign Key: Category
+
+Tables
+   name           Char
+   is_available   Boolen
+   reservation    data/time
+
+Inventory
+   name        Char
+   stock       Int
+   minimum_thershold    Int
+
+Order
+   User_id       Foreign Key : User
+   Table_id      Foreign Key : Tables
+   total_price       Int/Float
+   status (pending, complete, delivered)     Char
+   payment_status (pending, paid)      Char
+
+
+OrderItem
+   Order_id    Foreign Key : Order
+   Menu_id     Foreign Key : Menu
+
+
+Review
+   rating(1 - 5)     Int
+   comment     Char
