@@ -1,10 +1,14 @@
 from django.urls import path
 from .views import *
+from rest_framework import routers
+
+router = routers.SimpleRouter()
+router.register(r'category', CategoryViewset, basename = 'category')
 
 urlpatterns = [
    # mixins
-   path('category/', CategoryMixin.as_view()),
-   path('category/<pk>/', CategoryDetail.as_view()),
+   # path('category/', CategoryViewset.as_view({'get':'list', 'post':'create'})),
+   # path('category/<pk>/', CategoryViewset.as_view({'get':'retrieve', 'put':'update','patch':'partial_update','delete':'destroy'})),
    
    
    # generic
@@ -18,5 +22,5 @@ urlpatterns = [
    # function based
    # path('category/', category),
    # path('category/<id>/', category_detail),
-]
+] + router.urls
 
