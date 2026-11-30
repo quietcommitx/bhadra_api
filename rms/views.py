@@ -5,46 +5,64 @@ from .models import *
 from .serializers import CategorySerializer
 # Create your views here.
 # Class based
-# Viewset:
-from rest_framework.viewsets import ViewSet
-class CategoryViewset(ViewSet):
-   def list(self, request):
-      queryset = Category.objects.all()
-      serializer = CategorySerializer(queryset, many=True) # serialization: convert queryset, model instance into json
-      return Response(serializer.data)
+# ModelViewSet:
 
-   def create(self, request):
-      serializer = CategorySerializer(data = request.data)    # deserialization: convert json format into queryset / model instance
-      serializer.is_valid(raise_exception=True)
-      serializer.save()
-      return Response(serializer.data)
+from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
+class CategoryModelViewset(ModelViewSet):
+   queryset = Category.objects.all()
+   serializer_class = CategorySerializer
    
-   def retrieve(self, request, pk):
-      category = Category.objects.get(pk = pk)
-      serializer = CategorySerializer(category)
-      return Response(serializer.data)
-   
-   def update(self, request, pk):
-      category = Category.objects.get(pk = pk)
-      serializer = CategorySerializer(category, data = request.data)
-      serializer.is_valid(raise_exception=True)
-      serializer.save()
-      return Response(serializer.data)
-   
-   def partial_update(self, request, pk):
-      category = Category.objects.get(pk = pk)
-      serializer = CategorySerializer(category, data = request.data, partial = True)
-      serializer.is_valid(raise_exception=True)
-      serializer.save()
-      return Response(serializer.data)
-   
-   def destroy(self, request, pk):
-      category = Category.objects.get(pk = pk)
+   def destroy(self, request, *args, **kwargs):
+      category = self.get_object()
       items = OrderItem.objects.filter(menu__category = category).count()
       if items > 0:
          return Response({"message":"This category can not be deleted. Being refered to menu that exists in Order."})
-      category.delete()
-      return Response({"message": "Data has been deleted."})
+      # category.delete()
+      # return Response({"message": "Data has been deleted."})
+      return super().destroy(request, *args, **kwargs)
+
+
+
+# Viewset:
+# from rest_framework.viewsets import ViewSet
+# class CategoryViewset(ViewSet):
+#    def list(self, request):
+#       queryset = Category.objects.all()
+#       serializer = CategorySerializer(queryset, many=True) # serialization: convert queryset, model instance into json
+#       return Response(serializer.data)
+
+#    def create(self, request):
+#       serializer = CategorySerializer(data = request.data)    # deserialization: convert json format into queryset / model instance
+#       serializer.is_valid(raise_exception=True)
+#       serializer.save()
+#       return Response(serializer.data)
+   
+#    def retrieve(self, request, pk):
+#       category = Category.objects.get(pk = pk)
+#       serializer = CategorySerializer(category)
+#       return Response(serializer.data)
+   
+#    def update(self, request, pk):
+#       category = Category.objects.get(pk = pk)
+#       serializer = CategorySerializer(category, data = request.data)
+#       serializer.is_valid(raise_exception=True)
+#       serializer.save()
+#       return Response(serializer.data)
+   
+#    def partial_update(self, request, pk):
+#       category = Category.objects.get(pk = pk)
+#       serializer = CategorySerializer(category, data = request.data, partial = True)
+#       serializer.is_valid(raise_exception=True)
+#       serializer.save()
+#       return Response(serializer.data)
+   
+#    def destroy(self, request, pk):
+#       category = Category.objects.get(pk = pk)
+#       items = OrderItem.objects.filter(menu__category = category).count()
+#       if items > 0:
+#          return Response({"message":"This category can not be deleted. Being refered to menu that exists in Order."})
+#       category.delete()
+#       return Response({"message": "Data has been deleted."})
 
 # table, invetory, review
 
