@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Category
+from .models import Category, Menu
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -22,9 +22,27 @@ class CategorySerializer(serializers.ModelSerializer):
    #       raise serializers.ValidationError({"message": "This category already exists."})
    #    return super().create(validated_data)
 
-# {
-#     "name": "Books"
-# }
+class MenuSerializer(serializers.ModelSerializer):
+   price_with_vat = serializers.SerializerMethodField()
+   # category = serializers.StringRelatedField()
+   # category_id = serializers.PrimaryKeyRelatedField(queryset = Category.objects.all())
+   category = CategorySerializer()
+   class Meta:
+      model = Menu
+      fields = ['name','description','price','price_with_vat','category',]
+   
+   def get_price_with_vat(self, obj:Menu):
+      return obj.price * 0.13 + obj.price
+
+   # price with 10% discount
+
+
+
+
+
+
+
+
 
 # class CategorySerializer(serializers.Serializer):
 #    id = serializers.IntegerField(read_only=True)

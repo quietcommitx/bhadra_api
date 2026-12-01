@@ -2,7 +2,7 @@ from django.shortcuts import render
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from .models import *
-from .serializers import CategorySerializer
+from .serializers import *
 # Create your views here.
 # Class based
 # ModelViewSet:
@@ -20,6 +20,23 @@ class CategoryModelViewset(ModelViewSet):
       # category.delete()
       # return Response({"message": "Data has been deleted."})
       return super().destroy(request, *args, **kwargs)
+
+
+class MenuModelViewset(ModelViewSet):
+   queryset = Menu.objects.all()
+   serializer_class = MenuSerializer
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

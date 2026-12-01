@@ -4,6 +4,7 @@ from rest_framework import routers
 
 router = routers.SimpleRouter()
 router.register(r'category', CategoryModelViewset, basename = 'category')
+router.register(r'menu', MenuModelViewset, basename = 'menu')
 
 urlpatterns = [
    # mixins

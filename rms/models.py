@@ -10,7 +10,7 @@ class Category(models.Model):
 class Menu(models.Model):
    name = models.CharField(max_length=100)      
    description = models.TextField(null=True, blank=True)
-   price = models.DecimalField(max_digits=6, decimal_places=2)
+   price = models.FloatField()
    category = models.ForeignKey(Category, on_delete= models.CASCADE)      
 
    def __str__(self):
