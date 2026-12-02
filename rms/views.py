@@ -3,6 +3,9 @@ from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from .models import *
 from .serializers import *
+from rest_framework.pagination import PageNumberPagination, LimitOffsetPagination
+from rest_framework.filters import SearchFilter
+from django_filters.rest_framework import DjangoFilterBackend
 # Create your views here.
 # Class based
 # ModelViewSet:
@@ -21,10 +24,17 @@ class CategoryModelViewset(ModelViewSet):
       # return Response({"message": "Data has been deleted."})
       return super().destroy(request, *args, **kwargs)
 
+from .pagination import MenuPagination
+from .filters import MenuFilterSet
 
 class MenuModelViewset(ModelViewSet):
-   queryset = Menu.objects.all()
+   queryset = Menu.objects.select_related('category').all()
    serializer_class = MenuSerializer
+   pagination_class = MenuPagination
+   filter_backends = [SearchFilter, DjangoFilterBackend]
+   search_fields = ['name']
+   # filterset_fields = ['category__name']
+   filterset_class = MenuFilterSet
 
 
 
