@@ -6,6 +6,8 @@ from .serializers import *
 from rest_framework.pagination import PageNumberPagination, LimitOffsetPagination
 from rest_framework.filters import SearchFilter
 from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
+
 # Create your views here.
 # Class based
 # ModelViewSet:
@@ -14,6 +16,7 @@ from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
 class CategoryModelViewset(ModelViewSet):
    queryset = Category.objects.all()
    serializer_class = CategorySerializer
+   permission_classes = [IsAuthenticatedOrReadOnly]
    
    def destroy(self, request, *args, **kwargs):
       category = self.get_object()
