@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rms',
+    'user',
     
     "rest_framework",
     "debug_toolbar",
@@ -92,7 +93,7 @@ WSGI_APPLICATION = 'project.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': 'mydb',         # database name
+        'NAME': 'mydb2',         # database name
         'USER': 'postgres',     # username
         'PASSWORD': '123',   # password
         'HOST': 'localhost',    #server
@@ -159,3 +160,5 @@ SPECTACULAR_SETTINGS = {
     'SERVE_INCLUDE_SCHEMA': False,
     # OTHER SETTINGS
 }
+
+AUTH_USER_MODEL = 'user.User'
