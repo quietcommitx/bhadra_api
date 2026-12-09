@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Category, Menu
+from .models import Category, Menu, Order
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -29,17 +29,45 @@ class MenuSerializer(serializers.ModelSerializer):
    category = CategorySerializer()
    class Meta:
       model = Menu
-      fields = ['name','description','price','price_with_vat','category',]
+      fields = ['id','name','description','price','price_with_vat','category',]
    
    def get_price_with_vat(self, obj:Menu):
       return obj.price * 0.13 + obj.price
 
    # price with 10% discount
 
+from .models import OrderItem
+class OrderItemSerializer(serializers.ModelSerializer):
+   class Meta:
+      model = OrderItem
+      fields = ['menu']
 
+class OrderSerializer(serializers.ModelSerializer):
+   user = serializers.HiddenField(default = serializers.CurrentUserDefault())
+   total_price = serializers.DecimalField(read_only=True,max_digits=9, decimal_places=2)
+   status = serializers.CharField(read_only=True)
+   payment_status = serializers.CharField(read_only=True)
+   items = OrderItemSerializer(many=True)
+   class Meta:
+      model = Order
+      fields = ["user","table","total_price","status","payment_status","items"]
+   
+   def create(self,validated_data):
+      items = validated_data.pop('items')
+      total_price = 0
+      for item in items:
+         food_item = item.get('menu')
+         total_price += food_item.price
+      
+      order = Order.objects.create(total_price=total_price, **validated_data)
+      for item in items:
+         OrderItem.objects.create(order = order, menu = item.get('menu'))
+      
+      return order
 
-
-
+# validated_data = user, items
+# items = items
+# item = {"menu": 1}
 
 
 

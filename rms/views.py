@@ -38,8 +38,14 @@ class MenuModelViewset(ModelViewSet):
    search_fields = ['name']
    # filterset_fields = ['category__name']
    filterset_class = MenuFilterSet
+   permission_classes = [IsAuthenticatedOrReadOnly]
 
 
+class OrderModelViewset(ModelViewSet):
+   queryset = Order.objects.prefetch_related('items').all()
+   serializer_class = OrderSerializer
+   permission_classes = [IsAuthenticated]
+   
 
 
 

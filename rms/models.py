@@ -47,10 +47,10 @@ class Order(models.Model):
    ]
    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
    table = models.ForeignKey(Table, on_delete=models.CASCADE, null=True, blank =True)
-   total_price = models.DecimalField(null=True, blank=True)
+   total_price = models.DecimalField(null=True, blank=True,)
    status = models.CharField(max_length=2, choices=status_CHOICES, default='P')
    payment_status = models.CharField(max_length=2, choices = payment_choice, default= 'P')
 
 class OrderItem(models.Model):
-   order = models.ForeignKey(Order, on_delete=models.PROTECT)
-   menu = models.ForeignKey(Menu, on_delete=models.PROTECT)
+   order = models.ForeignKey(Order, on_delete=models.PROTECT, related_name='items')
+   menu = models.ForeignKey(Menu, on_delete=models.PROTECT, related_name = 'items')

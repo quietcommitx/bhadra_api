@@ -4,7 +4,7 @@ from .models import *
 admin.site.register(Category)
 
 class MenuAdmin(admin.ModelAdmin):
-   list_display = ('name', 'price', 'category')
+   list_display = ('id','name', 'price', 'category')
    search_fields = ('name', 'category__name')     # Menu.objects.filter(name)
    list_filter = ('category__name',)               # Menu.objects.filter(category__name= "..", price = 150)
 admin.site.register(Menu, MenuAdmin)
