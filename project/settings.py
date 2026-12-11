@@ -162,3 +162,17 @@ SPECTACULAR_SETTINGS = {
 }
 
 AUTH_USER_MODEL = 'user.User'
+
+# EMAIL_HOST = 'sandbox.smtp.mailtrap.io'
+# EMAIL_HOST_USER = '1d3fb4bfabdaf7'
+# EMAIL_HOST_PASSWORD = 'f8736853f4723f'
+# EMAIL_PORT = '2525'
+
+ANYMAIL = {
+    "MAILTRAP_API_TOKEN": "36e5627845803fccfddd10719fecea3e",
+    "MAILTRAP_SANDBOX_ID": 5086176,
+}
+EMAIL_BACKEND = "anymail.backends.mailtrap.EmailBackend"
+# DEFAULT_FROM_EMAIL = "hello@demomailtrap.com"
+
+# please add the keys to env file
